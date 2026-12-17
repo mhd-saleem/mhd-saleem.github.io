@@ -290,7 +290,7 @@ h1{font-size:clamp(32px,3.9vw,50px)}.hero p{font-size:18px;color:#6b5a78}
 <p class="gap">So I built it, on the real patients, and ran three objectives on the same data, the same budget and ten paired seeds.</p>
 <div id="klc" style="margin-top:22px"></div>
 <p class="gap">The architecture is not what matters. With the two drifts in place and the Girsanov term switched off, it collapses exactly as before, and the visit-count trend comes back negative with it.</p>
-<p class="gap">The term is what matters. Switching it on raises the stochastic share of forecast uncertainty <strong>796-fold</strong>, with a 95% interval from 458 to 1502, in all ten seeds, at an exact sign-flip p of 0.002. Test error <em>falls</em> by 0.011, interval 0.005 to 0.018, p = 0.008, better in nine seeds of ten. The model is more stochastic and more accurate at the same time, which is not the trade I expected to find.</p>
+<p class="gap">The term is what matters. Switching it on raises the stochastic share of forecast uncertainty <strong>796-fold</strong>, with a 95% interval from 458 to 1502, in all ten seeds, at an exact sign-flip p of 0.002. Test error <em>falls</em> by 0.011 on this cohort, interval 0.005 to 0.018, p = 0.008, better in nine seeds of ten. More stochastic and more accurate at once, which is not the trade I expected. That part did not survive a second cohort, further down.</p>
 <p class="gap">And the thing I had called an anti-lever turns over. Under the forecast-day objective, more visits mean a quieter diffusion, Spearman rho of &minus;1.00. Under the full objective, more visits mean a louder one, rho of +1.00, from 0.6% of forecast uncertainty at two or three visits to 1.4% at nine or more. Observation density is not a property of these models. It is a property of what you train them on.</p>
 <p class="gap">Then I checked it on a different disease. The epilepsy cohort from the SANAD trial: 448 people, 785 forecasts, three quality-of-life scales measured at irregular times out to nearly three years, nothing to do with livers. Same model, same procedure, ten paired seeds.</p>
 <div id="epic" style="margin-top:22px"></div>
@@ -1109,12 +1109,12 @@ if(!calm){run=1;let s;const go=n=>{if(!run)return;s??=n;const k=Math.min(1,(n-s)
   const ec=$('#epic');
   if(ec) ec.innerHTML='<div class="sub">Second cohort: SANAD epilepsy, 448 people, ten seeds</div>'
    +EP.map((r,ix)=>`<div class="row"><b>${r[0]}</b><div class="ms${ix===1?' x':''}"><i style="width:${(Math.log10(r[1]/1e-5)/Math.log10(1e-1/1e-5)*100).toFixed(1)}%"></i><span style="left:${(Math.log10(r[1]/1e-5)/Math.log10(1e-1/1e-5)*100).toFixed(1)}%">${(r[1]*100).toFixed(3)}%</span></div></div>`).join('')
-   +'<div class="sub">Log scale, same axis as above.</div>';}
+   +'<div class="note" style="margin-top:10px">Log scale, same axis as above.</div>';}
  {const KL=[['Forecast day only, one drift',1.93e-5],['Two drifts, Girsanov term off',1.28e-5],['Two drifts, Girsanov term on',9.26e-3]];
   const kc=$('#klc');
   if(kc) kc.innerHTML='<div class="sub">Share of forecast uncertainty from the stochastic term, real patients, ten seeds</div>'
    +KL.map((r,ix)=>`<div class="row"><b>${r[0]}</b><div class="ms${ix===2?' x':''}"><i style="width:${(Math.log10(r[1]/1e-5)/Math.log10(1e-1/1e-5)*100).toFixed(1)}%"></i><span style="left:${(Math.log10(r[1]/1e-5)/Math.log10(1e-1/1e-5)*100).toFixed(1)}%">${(r[1]*100).toFixed(3)}%</span></div></div>`).join('')
-   +'<div class="sub">Bars are on a log scale. Same model, same data, same budget.</div>';}
+   +'<div class="note" style="margin-top:10px">Bars are on a log scale. Same model, same data, same budget.</div>';}
  {const PT=[['Endpoint only, day 30',9.31e-4],['Whole path, days 18 to 30',4.94e-5]];
   const el=$('#pathc');
   if(el) el.innerHTML='<div class="sub">Share of forecast uncertainty from the stochastic term</div>'
