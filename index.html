@@ -7,9 +7,9 @@
 <meta property="og:title" content="How far should you trust a forecast?">
 <meta property="og:description" content="Muhammad Saleem. Forecasting models for tumours, markets and language models, and the checks that decide whether their confidence is earned. Four projects, every figure computed for the page, and eleven claims that did not survive.">
 <meta property="og:url" content="https://mhd-saleem.github.io/">
-<meta property="og:image" content="https://mhd-saleem.github.io/assets/a02.jpg">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="850">
+<meta property="og:image" content="https://mhd-saleem.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Muhammad Saleem">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -294,7 +294,7 @@ h1{font-size:clamp(32px,3.9vw,50px)}.hero p{font-size:18px;color:#6b5a78}
 <p class="gap">The architecture is not what matters. With the two drifts in place and the Girsanov term switched off, it collapses exactly as before, and the visit-count trend comes back negative with it.</p>
 <p class="gap">The term is what matters. Switching it on raises the stochastic share of forecast uncertainty <strong>796-fold</strong>, with a 95% interval from 458 to 1502, in all ten seeds, at an exact sign-flip p of 0.002. Test error <em>falls</em> by 0.011 on this cohort, interval 0.005 to 0.018, p = 0.008, better in nine seeds of ten. More stochastic and more accurate at once, which is not the trade I expected. That part did not survive a second cohort, further down.</p>
 <p class="gap">And the thing I had called an anti-lever turns over. Under the forecast-day objective, more visits mean a quieter diffusion, Spearman rho of &minus;1.00. Under the full objective, more visits mean a louder one, rho of +1.00, from 0.6% of forecast uncertainty at two or three visits to 1.4% at nine or more. Observation density is not a property of these models. It is a property of what you train them on.</p>
-<p class="gap">Then I checked it on a different disease. The epilepsy cohort from the SANAD trial: 448 people, 785 forecasts, three quality-of-life scales measured at irregular times out to nearly three years, nothing to do with livers. Same model, same procedure, ten paired seeds.</p>
+<p class="gap">Then I checked it on a different disease. The epilepsy cohort from the SANAD trial: 449 people, 785 forecasts, three quality-of-life scales measured at irregular times out to 966 days, nothing to do with livers. Same model, same procedure, ten paired seeds.</p>
 <div id="epic" style="margin-top:22px"></div>
 <p class="gap">The revival holds. The stochastic share rises <strong>103-fold</strong>, interval 72 to 147, in all ten seeds, p = 0.002. Two cohorts, two diseases, two kinds of measurement.</p>
 <p class="gap">The accuracy gain does not hold. On the liver cohort the full objective was significantly more accurate. Here the direction is the same but the interval runs almost to zero and only six seeds of ten favour it, p = 0.084. So what I can say is that the term does not cost accuracy, not that it buys any. I had written the stronger version first and it did not survive the second cohort.</p>
@@ -1109,7 +1109,7 @@ if(!calm){run=1;let s;const go=n=>{if(!run)return;s??=n;const k=Math.min(1,(n-s)
 
  {const EP=[['Epilepsy, Girsanov term off',7.59e-5],['Epilepsy, Girsanov term on',6.83e-3]];
   const ec=$('#epic');
-  if(ec) ec.innerHTML='<div class="sub">Second cohort: SANAD epilepsy, 448 people, ten seeds</div>'
+  if(ec) ec.innerHTML='<div class="sub">Second cohort: SANAD epilepsy, 449 people, ten seeds</div>'
    +EP.map((r,ix)=>`<div class="row"><b>${r[0]}</b><div class="ms${ix===1?' x':''}"><i style="width:${(Math.log10(r[1]/1e-5)/Math.log10(1e-1/1e-5)*100).toFixed(1)}%"></i><span style="left:${(Math.log10(r[1]/1e-5)/Math.log10(1e-1/1e-5)*100).toFixed(1)}%">${(r[1]*100).toFixed(3)}%</span></div></div>`).join('')
    +'<div class="note" style="margin-top:10px">Log scale, same axis as above.</div>';}
  {const KL=[['Forecast day only, one drift',1.93e-5],['Two drifts, Girsanov term off',1.28e-5],['Two drifts, Girsanov term on',9.26e-3]];
