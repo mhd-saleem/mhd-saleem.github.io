@@ -1112,7 +1112,7 @@ if(!calm){run=1;let s;const go=n=>{if(!run)return;s??=n;const k=Math.min(1,(n-s)
   if(ec) ec.innerHTML='<div class="sub">Second cohort: SANAD epilepsy, 449 people, ten seeds</div>'
    +EP.map((r,ix)=>`<div class="row"><b>${r[0]}</b><div class="ms${ix===1?' x':''}"><i style="width:${(Math.log10(r[1]/1e-5)/Math.log10(1e-1/1e-5)*100).toFixed(1)}%"></i><span style="left:${(Math.log10(r[1]/1e-5)/Math.log10(1e-1/1e-5)*100).toFixed(1)}%">${(r[1]*100).toFixed(3)}%</span></div></div>`).join('')
    +'<div class="note" style="margin-top:10px">Log scale, same axis as above.</div>';}
- {const KL=[['Forecast day only, one drift',1.93e-5],['Two drifts, Girsanov term off',1.28e-5],['Two drifts, Girsanov term on',9.26e-3]];
+ {const KL=[['Forecast day only, one drift',1.93e-5],['Two drifts, Girsanov term off',1.63e-5],['Two drifts, Girsanov term on',9.26e-3]];
   const kc=$('#klc');
   if(kc) kc.innerHTML='<div class="sub">Share of forecast uncertainty from the stochastic term, real patients, ten seeds</div>'
    +KL.map((r,ix)=>`<div class="row"><b>${r[0]}</b><div class="ms${ix===2?' x':''}"><i style="width:${(Math.log10(r[1]/1e-5)/Math.log10(1e-1/1e-5)*100).toFixed(1)}%"></i><span style="left:${(Math.log10(r[1]/1e-5)/Math.log10(1e-1/1e-5)*100).toFixed(1)}%">${(r[1]*100).toFixed(3)}%</span></div></div>`).join('')
